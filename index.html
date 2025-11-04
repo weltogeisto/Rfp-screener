@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Social Impact RFP Screening Tool</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --accent: #e74c3c;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --success: #2ecc71;
+            --warning: #f39c12;
+            --danger: #e74c3c;
+            --gray: #95a5a6;
+            --border: #bdc3c7;
+            --card-bg: #ffffff;
+            --body-bg: #f5f7fa;
+            --text: #2c3e50;
+            --text-light: #7f8c8d;
+        }
+
+        .dark-mode {
+            --primary: #ecf0f1;
+            --secondary: #3498db;
+            --accent: #e74c3c;
+            --light: #2c3e50;
+            --dark: #ecf0f1;
+            --card-bg: #34495e;
+            --body-bg: #1a252f;
+            --text: #ecf0f1;
+            --text-light: #bdc3c7;
+            --border: #7f8c8d;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--body-bg);
+            color: var(--text);
+            line-height: 1.6;
+            padding: 20px;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            color: var(--secondary);
+        }
+
+        header p {
+            font-size: 1.1rem;
+            color: var(--text-light);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .app-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        @media (max-width: 900px) {
+            .app-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+            padding: 25px;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .card h2 {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: var(--secondary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .card h2 i {
+            font-size: 1.3rem;
+        }
+
+        .input-section textarea {
+            width: 100%;
+            height: 250px;
+            padding: 15px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            background-color: var(--body-bg);
+            color: var(--text);
+            resize: vertical;
+            transition: border-color 0.3s;
+        }
+
+        .input-section textarea:focus {
+            outline: none;
+            border-color: var(--secondary);
+            box-shadow: 0 0 0 2px rgba(52, 152, 219, 0.2);
+        }
+
+        .file-upload {
+            margin: 20px 0;
+            padding: 15px;
+            border: 2px dashed var(--border);
+            border-radius: 8px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .file-upload:hover {
+            border-color: var(--secondary);
+            background-color: rgba(52, 152, 219, 0.05);
+        }
+
+        .file-upload.drag-over {
+            border-color: var(--success);
+            background-color: rgba(46, 204, 113, 0.1);
+        }
+
+        .file-upload i {
+            font-size: 2rem;
+            color: var(--secondary);
+            margin-bottom: 10px;
+        }
+
+        .file-upload p {
+            margin: 10px 0;
+            color: var(--text-light);
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        button {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s;
+        }
+
+        button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .btn-primary {
+            background-color: var(--secondary);
+            color: white;
+        }
+
+        .btn-primary:hover:not(:disabled) {
+            background-color: #2980b9;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background-color: var(--light);
+            color: var(--dark);
+        }
+
+        .btn-secondary:hover {
+            background-color: #d5dbdb;
+        }
+
+        .btn-success {
+            background-color: var(--success);
+            color: white;
+        }
+
+        .btn-success:hover:not(:disabled) {
+            background-color: #27ae60;
+        }
+
+        .results-section h2 {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .overall-score {
+            text-align: center;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+
+        .score-value {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin: 10px 0;
+        }
+
+        .score-label {
+            font-size: 1.2rem;
+            color: var(--text-light);
+        }
+
+        .classification {
+            font-size: 1.5rem;
+            font-weight: 700;
+            padding: 10px 20px;
+            border-radius: 50px;
+            display: inline-block;
+            margin: 10px 0;
+        }
+
+        .good-fit {
+            background-color: rgba(46, 204, 113, 0.2);
+            color: var(--success);
+        }
+
+        .moderate-fit {
+            background-color: rgba(243, 156, 18, 0.2);
+            color: var(--warning);
+        }
+
+        .not-fit {
+            background-color: rgba(231, 76, 60, 0.2);
+            color: var(--danger);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+
+        th {
+            background-color: rgba(52, 152, 219, 0.1);
+            font-weight: 600;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        .score-cell {
+            text-align: center;
+            font-weight: 600;
+        }
+
+        .score-1 {
+            color: var(--success);
+        }
+
+        .score-0 {
+            color: var(--danger);
+        }
+
+        .weight-cell {
+            text-align: center;
+            font-weight: 600;
+        }
+
+        .explanation {
+            margin-top: 30px;
+            padding: 20px;
+            background-color: rgba(52, 152, 219, 0.05);
+            border-radius: 8px;
+        }
+
+        .explanation h3 {
+            margin-bottom: 15px;
+            color: var(--secondary);
+        }
+
+        .explanation ul {
+            padding-left: 20px;
+        }
+
+        .explanation li {
+            margin-bottom: 8px;
+        }
+
+        .note {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            margin-top: 15px;
+            padding: 10px;
+            background-color: rgba(236, 240, 241, 0.1);
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .note i {
+            color: var(--secondary);
+        }
+
+        .theme-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: var(--card-bg);
+            border: none;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            z-index: 100;
+        }
+
+        .theme-toggle i {
+            font-size: 1.5rem;
+            color: var(--secondary);
+        }
+
+        .progress-container {
+            height: 10px;
+            background-color: var(--light);
+            border-radius: 5px;
+            margin: 10px 0;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background-color: var(--secondary);
+            border-radius: 5px;
+            transition: width 1s ease-in-out;
+        }
+
+        .criterion-details {
+            margin-top: 15px;
+            padding: 15px;
+            background-color: rgba(52, 152, 219, 0.05);
+            border-radius: 8px;
+            font-size: 0.9rem;
+        }
+
+        .criterion-details h4 {
+            margin-bottom: 8px;
+            color: var(--secondary);
+        }
+
+        .criterion-details ul {
+            padding-left: 20px;
+        }
+
+        .criterion-details li {
+            margin-bottom: 5px;
+        }
+
+        .sample-btn {
+            background-color: rgba(52, 152, 219, 0.1);
+            color: var(--secondary);
+        }
+
+        .sample-btn:hover {
+            background-color: rgba(52, 152, 219, 0.2);
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        .export-section {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border);
+        }
+
+        .export-section h3 {
+            margin-bottom: 10px;
+        }
+
+        .export-btns {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .criterion-row {
+            cursor: pointer;
+        }
+
+        .criterion-row:hover {
+            background-color: rgba(52, 152, 219, 0.05);
+        }
+
+        .details-row {
+            display: none;
+            background-color: rgba(52, 152, 219, 0.02);
+        }
+
+        .details-row.show {
+            display: table-row;
+        }
+
+        .details-content {
+            padding: 15px;
+        }
+    </style>
+</head>
+<body>
+    <button class="theme-toggle" id="themeToggle">
+        <i class="fas fa-moon"></i>
+    </button>
+
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-balance-scale"></i> Social Impact RFP Screening Tool</h1>
+            <p>Evaluate RFPs against social impact investment criteria. Paste your RFP text or upload a text file to get a comprehensive score breakdown.</p>
+        </header>
+
+        <div class="app-container">
+            <div class="card input-section">
+                <h2><i class="fas fa-file-alt"></i> Input RFP Text</h2>
+                <textarea id="rfp_text" placeholder="Paste your RFP text here..."></textarea>
+                
+                <div class="file-upload" id="fileDrop">
+                    <i class="fas fa-cloud-upload-alt"></i>
+                    <p><strong>Drag & drop your text file here</strong></p>
+                    <p>or</p>
+                    <input type="file" id="rfp_file" accept=".txt" style="display: none;">
+                    <button class="btn-secondary" id="browseBtn"><i class="fas fa-folder-open"></i> Browse Files</button>
+                </div>
+                
+                <div class="btn-group">
+                    <button class="btn-primary" id="evaluate_btn"><i class="fas fa-calculator"></i> Evaluate RFP</button>
+                    <button class="btn-secondary sample-btn" id="sampleBtn"><i class="fas fa-lightbulb"></i> Load Sample RFP</button>
+                </div>
+                
+                <div class="note">
+                    <i class="fas fa-lock"></i>
+                    <p>All processing happens locally in your browser; no data is sent to any server.</p>
+                </div>
+            </div>
+            
+            <div class="card results-section">
+                <h2><i class="fas fa-chart-bar"></i> Evaluation Results</h2>
+                
+                <div class="overall-score">
+                    <div class="score-label">Overall Score</div>
+                    <div class="score-value" id="overallScore">0%</div>
+                    <div class="classification" id="classification">No evaluation yet</div>
+                    <div class="progress-container">
+                        <div class="progress-bar" id="progressBar" style="width: 0%"></div>
+                    </div>
+                </div>
+                
+                <table id="resultsTable">
+                    <thead>
+                        <tr>
+                            <th>Criterion</th>
+                            <th>Score</th>
+                            <th>Weighted</th>
+                        </tr>
+                    </thead>
+                    <tbody id="resultsBody">
+                        <tr>
+                            <td colspan="3" style="text-align: center; color: var(--text-light);">Enter RFP text and click "Evaluate RFP" to see results</td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+                <div class="explanation">
+                    <h3><i class="fas fa-info-circle"></i> How Scoring Works</h3>
+                    <ul>
+                        <li>Each criterion is evaluated based on keyword presence in the RFP text</li>
+                        <li>Keywords are checked for context to avoid false positives</li>
+                        <li>Negative indicators reduce scores if found near positive keywords</li>
+                        <li>Final score is a weighted average of all criteria</li>
+                        <li><strong>Good Fit:</strong> 70%+ | <strong>Moderate Fit:</strong> 40-69% | <strong>Not a Fit:</strong> Below 40%</li>
+                    </ul>
+                </div>
+                
+                <div class="export-section">
+                    <h3><i class="fas fa-file-export"></i> Export Results</h3>
+                    <div class="export-btns">
+                        <button class="btn-success" id="exportCsv" disabled><i class="fas fa-file-csv"></i> Export as CSV</button>
+                        <button class="btn-success" id="exportJson" disabled><i class="fas fa-file-code"></i> Export as JSON</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <p>Social Impact RFP Screening Tool &copy; 2024 | All processing happens locally in your browser</p>
+        </footer>
+    </div>
+
+    <script>
+        // Define criteria with enhanced details
+        const criteria = [
+            {
+                name: 'Social Impact',
+                weight: 0.25,
+                keywords: ['social impact', 'positive impact', 'community benefits', 'social benefits', 'impact objectives', 'improve outcomes', 'social value', 'community development', 'social outcomes'],
+                negatives: ['no requirement for', 'not required', 'without', 'no social impact', 'excluding social impact'],
+                description: 'Evaluates if the RFP emphasizes positive social outcomes and community benefits.'
+            },
+            {
+                name: 'Measurement and Metrics',
+                weight: 0.15,
+                keywords: ['measurement', 'metrics', 'outcome measures', 'impact measurement', 'baseline', 'evaluation', 'monitoring', 'KPIs', 'performance indicators', 'results framework'],
+                negatives: ['no measurement', 'not measured', 'without metrics', 'no evaluation'],
+                description: 'Checks for requirements to measure and report on social impact outcomes.'
+            },
+            {
+                name: 'Value for Money',
+                weight: 0.15,
+                keywords: ['value for money', 'cost-benefit', 'cost benefit', 'cost-effective', 'benefit–cost', 'return on investment', 'ROI', 'efficiency', 'economic value'],
+                negatives: ['not cost-effective', 'no value for money', 'inefficient', 'high cost'],
+                description: 'Assesses if the RFP considers cost-effectiveness of interventions.'
+            },
+            {
+                name: 'Capacity and Track Record',
+                weight: 0.15,
+                keywords: ['capacity to deliver', 'experienced', 'track record', 'capability', 'evidence of program', 'evidence of effectiveness', 'program logic', 'successful outcomes', 'past performance', 'qualification'],
+                negatives: ['no capacity', 'inexperienced', 'lack of track record', 'unqualified'],
+                description: 'Evaluates requirements for bidder experience and proven effectiveness.'
+            },
+            {
+                name: 'Risk Sharing and Financing',
+                weight: 0.10,
+                keywords: ['risk sharing', 'risk-sharing', 'payment mechanism', 'return structure', 'financial risk', 'performance-based', 'contingent payment', 'outcome-based', 'repayment structure'],
+                negatives: ['no risk sharing', 'risk retained', 'full risk on provider'],
+                description: 'Checks for innovative financing mechanisms that share risk.'
+            },
+            {
+                name: 'Environmental and Social Criteria',
+                weight: 0.10,
+                keywords: ['environmental', 'sustainability', 'ESG', 'ethical', 'green', 'climate', 'gender', 'social criteria', 'sustainable', 'carbon footprint', 'diversity', 'inclusive'],
+                negatives: ['no requirement for environmental', 'not sustainable', 'no social criteria', 'without environmental', 'no environmental criteria'],
+                description: 'Assesses if the RFP includes environmental and broader social considerations.'
+            },
+            {
+                name: 'Eligibility and Openness',
+                weight: 0.10,
+                keywords: ['eligible', 'eligibility', 'open to', 'any company', 'any interested', 'equal access', 'nationality', 'place of business', 'EU', 'Germany', 'SME', 'non-profit', 'tenderers from', 'broad participation'],
+                negatives: ['only', 'restricted to', 'exclusive to', 'must be', 'limited to', 'eu only', 'exclusive'],
+                description: 'Evaluates if the RFP allows broad participation and doesn\'t unduly restrict bidders.'
+            }
+        ];
+
+        // Sample RFP text
+        const sampleRFP = `REQUEST FOR PROPOSAL: Community Health Improvement Program
+
+BACKGROUND:
+The Ministry of Health seeks proposals for a comprehensive community health improvement program aimed at reducing preventable diseases and improving health outcomes in underserved communities.
+
+OBJECTIVES:
+- Demonstrate measurable social impact through improved health outcomes
+- Provide evidence-based interventions with proven track record
+- Implement cost-effective solutions that demonstrate value for money
+- Establish baseline metrics and ongoing monitoring systems
+- Integrate environmental sustainability and social criteria into program design
+
+REQUIREMENTS:
+Bidders must demonstrate:
+1. Capacity to deliver large-scale health programs with evidence of past performance
+2. Clear impact measurement framework with KPIs and evaluation methodology
+3. Cost-benefit analysis showing return on investment
+4. Performance-based payment mechanisms with outcome-based incentives
+5. Track record of successful outcomes in similar programs
+6. Commitment to ESG principles and sustainable practices
+
+ELIGIBILITY:
+This RFP is open to any interested organization, including SMEs, non-profits, and companies from any EU member state. We encourage broad participation and diverse approaches.
+
+EVALUATION CRITERIA:
+Proposals will be assessed on their ability to deliver positive social impact, demonstrate value for money, implement robust measurement systems, and show capacity for risk-sharing arrangements.`;
+
+        // State
+        let currentResults = null;
+
+        // DOM elements
+        const themeToggle = document.getElementById('themeToggle');
+        const rfpText = document.getElementById('rfp_text');
+        const rfpFile = document.getElementById('rfp_file');
+        const browseBtn = document.getElementById('browseBtn');
+        const fileDrop = document.getElementById('fileDrop');
+        const evaluateBtn = document.getElementById('evaluate_btn');
+        const sampleBtn = document.getElementById('sampleBtn');
+        const overallScore = document.getElementById('overallScore');
+        const classification = document.getElementById('classification');
+        const progressBar = document.getElementById('progressBar');
+        const resultsBody = document.getElementById('resultsBody');
+        const exportCsv = document.getElementById('exportCsv');
+        const exportJson = document.getElementById('exportJson');
+
+        // Theme toggle functionality
+        themeToggle.addEventListener('click', () => {
+            document.body.classList.toggle('dark-mode');
+            const icon = themeToggle.querySelector('i');
+            if (document.body.classList.contains('dark-mode')) {
+                icon.classList.remove('fa-moon');
+                icon.classList.add('fa-sun');
+            } else {
+                icon.classList.remove('fa-sun');
+                icon.classList.add('fa-moon');
+            }
+        });
+
+        // File upload handling
+        browseBtn.addEventListener('click', () => {
+            rfpFile.click();
+        });
+
+        rfpFile.addEventListener('change', (e) => {
+            if (e.target.files.length > 0) {
+                const file = e.target.files[0];
+                const reader = new FileReader();
+                reader.onload = function(event) {
+                    rfpText.value = event.target.result;
+                };
+                reader.readAsText(file);
+            }
+        });
+
+        // Drag and drop functionality
+        fileDrop.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            fileDrop.classList.add('drag-over');
+        });
+
+        fileDrop.addEventListener('dragleave', () => {
+            fileDrop.classList.remove('drag-over');
+        });
+
+        fileDrop.addEventListener('drop', (e) => {
+            e.preventDefault();
+            fileDrop.classList.remove('drag-over');
+            
+            if (e.dataTransfer.files.length > 0) {
+                const file = e.dataTransfer.files[0];
+                if (file.type === 'text/plain' || file.name.endsWith('.txt')) {
+                    const reader = new FileReader();
+                    reader.onload = function(event) {
+                        rfpText.value = event.target.result;
+                    };
+                    reader.readAsText(file);
+                } else {
+                    alert('Please upload a .txt file');
+                }
+            }
+        });
+
+        // Sample RFP loading
+        sampleBtn.addEventListener('click', () => {
+            rfpText.value = sampleRFP;
+        });
+
+        // Evaluation logic
+        function evaluateCriterion(text, criterion) {
+            const lowerText = text.toLowerCase();
+            let score = 0;
+            let matchedKeywords = [];
+            
+            // Check for positive keywords
+            for (const keyword of criterion.keywords) {
+                if (lowerText.includes(keyword.toLowerCase())) {
+                    matchedKeywords.push(keyword);
+                    
+                    // Check for nearby negatives (within 50 characters)
+                    const keywordIndex = lowerText.indexOf(keyword.toLowerCase());
+                    const contextStart = Math.max(0, keywordIndex - 50);
+                    const contextEnd = Math.min(lowerText.length, keywordIndex + keyword.length + 50);
+                    const context = lowerText.substring(contextStart, contextEnd);
+                    
+                    let hasNegative = false;
+                    for (const negative of criterion.negatives) {
+                        if (context.includes(negative.toLowerCase())) {
+                            hasNegative = true;
+                            break;
+                        }
+                    }
+                    
+                    if (!hasNegative) {
+                        score = 1;
+                        break;
+                    }
+                }
+            }
+            
+            return {
+                score: score,
+                matchedKeywords: matchedKeywords,
+                weighted: score * criterion.weight
+            };
+        }
+
+        function evaluateRFP(text) {
+            if (!text.trim()) {
+                alert('Please enter RFP text or upload a file');
+                return null;
+            }
+
+            const results = [];
+            let totalWeightedScore = 0;
+
+            for (const criterion of criteria) {
+                const evaluation = evaluateCriterion(text, criterion);
+                results.push({
+                    name: criterion.name,
+                    score: evaluation.score,
+                    weighted: evaluation.weighted,
+                    weight: criterion.weight,
+                    matchedKeywords: evaluation.matchedKeywords,
+                    description: criterion.description
+                });
+                totalWeightedScore += evaluation.weighted;
+            }
+
+            const overallPercentage = Math.round(totalWeightedScore * 100);
+            
+            let fitClass = 'not-fit';
+            let fitText = 'Not a Good Fit';
+            if (overallPercentage >= 70) {
+                fitClass = 'good-fit';
+                fitText = 'Good Fit';
+            } else if (overallPercentage >= 40) {
+                fitClass = 'moderate-fit';
+                fitText = 'Moderate Fit';
+            }
+
+            return {
+                results: results,
+                overallScore: overallPercentage,
+                classification: fitText,
+                classificationClass: fitClass
+            };
+        }
+
+        function displayResults(evaluation) {
+            // Update overall score
+            overallScore.textContent = evaluation.overallScore + '%';
+            classification.textContent = evaluation.classification;
+            classification.className = 'classification ' + evaluation.classificationClass;
+            progressBar.style.width = evaluation.overallScore + '%';
+
+            // Update results table
+            resultsBody.innerHTML = '';
+            
+            evaluation.results.forEach((result, index) => {
+                const row = document.createElement('tr');
+                row.className = 'criterion-row';
+                row.innerHTML = `
+                    <td>
+                        <strong>${result.name}</strong>
+                        <br>
+                        <small style="color: var(--text-light);">${result.description}</small>
+                    </td>
+                    <td class="score-cell score-${result.score}">
+                        ${result.score === 1 ? '✓ Pass' : '✗ Fail'}
+                    </td>
+                    <td class="weight-cell">
+                        ${(result.weighted * 100).toFixed(1)}%
+                        <br>
+                        <small style="color: var(--text-light);">(weight: ${(result.weight * 100)}%)</small>
+                    </td>
+                `;
+                
+                resultsBody.appendChild(row);
+
+                // Add details row
+                const detailsRow = document.createElement('tr');
+                detailsRow.className = 'details-row';
+                detailsRow.innerHTML = `
+                    <td colspan="3">
+                        <div class="details-content">
+                            ${result.matchedKeywords.length > 0 
+                                ? `<strong>Matched Keywords:</strong> ${result.matchedKeywords.join(', ')}`
+                                : `<strong>No matching keywords found.</strong>`
+                            }
+                        </div>
+                    </td>
+                `;
+                resultsBody.appendChild(detailsRow);
+            });
+
+            // Enable export buttons
+            exportCsv.disabled = false;
+            exportJson.disabled = false;
+        }
+
+        // Evaluate button handler
+        evaluateBtn.addEventListener('click', () => {
+            const text = rfpText.value;
+            const evaluation = evaluateRFP(text);
+            
+            if (evaluation) {
+                currentResults = evaluation;
+                displayResults(evaluation);
+            }
+        });
+
+        // Add click listener to the table body for toggling details
+        resultsBody.addEventListener('click', (e) => {
+            const criterionRow = e.target.closest('.criterion-row');
+            if (!criterionRow) return; // Didn't click on a main row
+
+            const detailsRow = criterionRow.nextElementSibling;
+            if (detailsRow && detailsRow.classList.contains('details-row')) {
+                // Toggle the clicked row
+                detailsRow.classList.toggle('show');
+
+                // Optional: Close other open rows
+                const allDetailRows = resultsBody.querySelectorAll('.details-row');
+                allDetailRows.forEach(row => {
+                    if (row !== detailsRow) {
+                        row.classList.remove('show');
+                    }
+                });
+            }
+        });
+
+        // Export to CSV
+        exportCsv.addEventListener('click', () => {
+            if (!currentResults) return;
+
+            let csv = 'Criterion,Score,Weight,Weighted Score,Description\n';
+            currentResults.results.forEach(result => {
+                csv += `"${result.name}",${result.score},${result.weight},${result.weighted},"${result.description}"\n`;
+            });
+            csv += `\nOverall Score,${currentResults.overallScore}%,,,${currentResults.classification}\n`;
+
+            const blob = new Blob([csv], { type: 'text/csv' });
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'rfp-evaluation-results.csv';
+            a.click();
+            window.URL.revokeObjectURL(url);
+        });
+
+        // Export to JSON
+        exportJson.addEventListener('click', () => {
+            if (!currentResults) return;
+
+            const json = JSON.stringify(currentResults, null, 2);
+            const blob = new Blob([json], { type: 'application/json' });
+            const url = window.URL.createObjectURL(blob);
+            
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'rfp-evaluation-results.json';
+            a.click();
+            window.URL.revokeObjectURL(url);
+        });
+    </script>
+</body>
+</html>
